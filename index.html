@@ -1,125 +1,153 @@
-<audio autoplay loop>
-  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/wav">
-</audio>
-
-<button onclick="startLove()" class="love-btn">
-  Click Here Shreya 💖
-</button>
-
-<div id="loveMessage" class="love-message">
-  <h1 id="typing"></h1>
-</div>
-
-<div class="hearts-container"></div>
-<div class="fireworks"></div>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Shreya ❤️</title>
 
 <style>
-body {
-  margin: 0;
-  background: linear-gradient(135deg, #ff758c, #ff7eb3);
-  font-family: cursive;
-  text-align: center;
-  overflow: hidden;
+body{
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  font-family:'Segoe UI', sans-serif;
+  text-align:center;
+  background:linear-gradient(135deg,#ff6ec4,#7873f5);
+  color:white;
 }
 
-/* Button */
-.love-btn {
-  margin-top: 150px;
-  padding: 18px 40px;
-  font-size: 22px;
-  border-radius: 50px;
-  border: none;
-  background: #ff2e63;
-  color: white;
-  cursor: pointer;
-  transition: 0.3s;
+.container{
+  position:relative;
+  top:30vh;
+  z-index:2;
 }
 
-.love-btn:hover {
-  transform: scale(1.1);
+h1{
+  font-size:40px;
+  animation:fadeIn 3s ease-in-out;
 }
 
-/* Message */
-.love-message {
-  display: none;
-  margin-top: 50px;
-  font-size: 28px;
-  color: white;
+.love{
+  font-size:30px;
+  margin-top:20px;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px #fff; }
+  to{ text-shadow:0 0 30px #ff0000; }
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
 }
 
 /* Floating hearts */
-.heart {
-  position: absolute;
-  font-size: 20px;
-  animation: float 6s linear infinite;
+.heart{
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:red;
+  transform:rotate(45deg);
+  animation:float 8s infinite;
 }
 
-@keyframes float {
-  0% { transform: translateY(100vh); opacity: 1; }
-  100% { transform: translateY(-10vh); opacity: 0; }
+.heart:before,
+.heart:after{
+  content:'';
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:red;
+  border-radius:50%;
+}
+
+.heart:before{
+  top:-10px;
+  left:0;
+}
+.heart:after{
+  left:-10px;
+  top:0;
+}
+
+@keyframes float{
+  0%{ bottom:-10px; opacity:1;}
+  100%{ bottom:110vh; opacity:0;}
 }
 
 /* Fireworks */
-.firework {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  background: white;
-  border-radius: 50%;
-  animation: explode 1s ease-out forwards;
-}
-
-@keyframes explode {
-  0% { transform: scale(1); opacity: 1; }
-  100% { transform: scale(20); opacity: 0; }
+canvas{
+  position:absolute;
+  top:0;
+  left:0;
 }
 </style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9a0b8d.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+  <h1>🎉 Happy Birthday Shreya 🎉</h1>
+  <div class="love">I Love You Forever ❤️ — Nilesh</div>
+</div>
 
 <script>
-function startLove() {
-  document.querySelector(".love-btn").style.display = "none";
-  document.getElementById("loveMessage").style.display = "block";
-  typeEffect();
-  createHearts();
-  createFireworks();
+
+/* Floating hearts */
+function createHeart(){
+  const heart=document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},8000);
 }
+setInterval(createHeart,500);
 
-let text = "Shreya ❤️\\nYou are my smile, my forever, my everything 💞\\nI Love You So Much 💖\\n– Nilesh";
-let i = 0;
+/* Simple Fireworks */
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
 
-function typeEffect() {
-  if (i < text.length) {
-    document.getElementById("typing").innerHTML += text.charAt(i);
-    i++;
-    setTimeout(typeEffect, 50);
+let particles=[];
+  function createFirework(){
+  let x=Math.random()*canvas.width;
+  let y=Math.random()*canvas.height/2;
+  for(let i=0;i<50;i++){
+    particles.push({
+      x:x,
+      y:y,
+      dx:(Math.random()-0.5)*6,
+      dy:(Math.random()-0.5)*6,
+      life:100
+    });
   }
 }
 
-function createHearts() {
-  setInterval(() => {
-    let heart = document.createElement("div");
-    heart.classList.add("heart");
-    heart.innerHTML = "💖";
-    heart.style.left = Math.random() * 100 + "vw";
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-      heart.remove();
-    }, 6000);
-  }, 300);
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,index)=>{
+    p.x+=p.dx;
+    p.y+=p.dy;
+    p.life--;
+    ctx.fillStyle="white";
+    ctx.fillRect(p.x,p.y,3,3);
+    if(p.life<=0) particles.splice(index,1);
+  });
+  requestAnimationFrame(animate);
 }
 
-function createFireworks() {
-  for (let i = 0; i < 20; i++) {
-    let fire = document.createElement("div");
-    fire.classList.add("firework");
-    fire.style.top = Math.random() * 80 + "vh";
-    fire.style.left = Math.random() * 100 + "vw";
-    document.body.appendChild(fire);
+setInterval(createFirework,1500);
+animate();
 
-    setTimeout(() => {
-      fire.remove();
-    }, 1000);
-  }
-}
 </script>
+
+</body>
+</html>

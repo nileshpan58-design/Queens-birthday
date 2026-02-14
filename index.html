@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Happy Birthday Shreya ❤️</title>
+<title>Happy Birthday My Love ❤️</title>
 
 <style>
 body{
@@ -14,20 +14,40 @@ body{
   color:white;
 }
 
+#startScreen{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:black;
+  font-size:28px;
+  cursor:pointer;
+  z-index:5;
+}
+
 .container{
   position:relative;
-  top:30vh;
+  top:20vh;
+  padding:20px;
+  display:none;
   z-index:2;
 }
 
 h1{
-  font-size:40px;
+  font-size:38px;
   animation:fadeIn 3s ease-in-out;
+}
+.message{
+  font-size:20px;
+  margin-top:20px;
+  animation:fadeIn 4s ease-in-out;
 }
 
 .love{
-  font-size:30px;
-  margin-top:20px;
+  font-size:28px;
+  margin-top:25px;
   animation:glow 2s infinite alternate;
 }
 
@@ -40,8 +60,7 @@ h1{
   from{opacity:0;}
   to{opacity:1;}
 }
-
-/* Floating hearts */
+/* Hearts */
 .heart{
   position:absolute;
   width:20px;
@@ -61,21 +80,13 @@ h1{
   border-radius:50%;
 }
 
-.heart:before{
-  top:-10px;
-  left:0;
-}
-.heart:after{
-  left:-10px;
-  top:0;
-}
-
+.heart:before{ top:-10px; left:0; }
+.heart:after{ left:-10px; top:0; }
 @keyframes float{
   0%{ bottom:-10px; opacity:1;}
   100%{ bottom:110vh; opacity:0;}
 }
 
-/* Fireworks */
 canvas{
   position:absolute;
   top:0;
@@ -86,49 +97,89 @@ canvas{
 
 <body>
 
-<audio autoplay loop>
+<div id="startScreen">💖 Tap Anywhere To Open Your Surprise 💖</div>
+
+<audio id="bgMusic" loop>
   <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9a0b8d.mp3" type="audio/mpeg">
 </audio>
 
 <canvas id="fireworks"></canvas>
+<div class="container" id="mainContent">
+  <h1>🎉 Happy Birthday My Beautiful Shreya 🎉</h1>
 
-<div class="container">
-  <h1>🎉 Happy Birthday Shreya 🎉</h1>
-  <div class="love">I Love You Forever ❤️ — Nilesh</div>
+  <div class="message">
+    Today is not just your birthday…  
+    It is the most special day for me.  
+
+    Because on this day, God created the most beautiful girl  
+    with the most magical eyes I have ever seen.  
+
+    Your eyes are not just beautiful…  
+    they are the reason I feel peace, love and happiness.  
+
+    Whenever I look into them,  
+    I see my world, my future, and my forever.  
+
+    This day is special for me  
+    because the universe decided to gift the world with YOU.  
+
+    And I am the luckiest person  
+    to love you and celebrate you.  
+  </div>
+<div class="love">
+    I Love You Forever ❤️ — Nilesh
+  </div>
 </div>
 
 <script>
+
+const startScreen=document.getElementById("startScreen");
+const music=document.getElementById("bgMusic");
+const content=document.getElementById("mainContent");
+
+startScreen.addEventListener("click",function(){
+  startScreen.style.display="none";
+  content.style.display="block";
+  music.play();
+  startFireworks();
+});
 
 /* Floating hearts */
 function createHeart(){
   const heart=document.createElement('div');
   heart.classList.add('heart');
-  heart.style.left=Math.random()*100+'vw';
+heart.style.left=Math.random()*100+'vw';
   heart.style.animationDuration=(5+Math.random()*5)+'s';
   document.body.appendChild(heart);
   setTimeout(()=>{heart.remove();},8000);
 }
 setInterval(createHeart,500);
 
-/* Simple Fireworks */
+/* Fireworks */
 const canvas=document.getElementById('fireworks');
 const ctx=canvas.getContext('2d');
 canvas.width=window.innerWidth;
 canvas.height=window.innerHeight;
 
 let particles=[];
-  function createFirework(){
+
+function createFirework(){
   let x=Math.random()*canvas.width;
   let y=Math.random()*canvas.height/2;
-  for(let i=0;i<50;i++){
+  for(let i=0;i<60;i++){
     particles.push({
       x:x,
       y:y,
-      dx:(Math.random()-0.5)*6,
+dx:(Math.random()-0.5)*6,
       dy:(Math.random()-0.5)*6,
       life:100
     });
   }
+}
+
+function startFireworks(){
+  setInterval(createFirework,1500);
+  animate();
 }
 
 function animate(){
@@ -143,9 +194,6 @@ function animate(){
   });
   requestAnimationFrame(animate);
 }
-
-setInterval(createFirework,1500);
-animate();
 
 </script>
 
